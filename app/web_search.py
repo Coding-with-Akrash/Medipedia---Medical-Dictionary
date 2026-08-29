@@ -17,7 +17,6 @@ class WebSearchThread(QThread):
             # Try Merriam-Webster first
             url = f"https://www.merriam-webster.com/medical/{self.term.lower().replace(' ', '')}"
             response = requests.get(url, timeout=10)
-            
             if response.status_code == 200:
                 soup = BeautifulSoup(response.text, 'html.parser')
                 definition = soup.find('div', class_='entry-word-section-container')
@@ -30,7 +29,6 @@ class WebSearchThread(QThread):
             # Fallback to MedlinePlus
             url = f"https://medlineplus.gov/ency/article/{self.term.lower().replace(' ', '')}"
             response = requests.get(url, timeout=10)
-            
             if response.status_code == 200:
                 soup = BeautifulSoup(response.text, 'html.parser')
                 definition = soup.find('div', id='ency_summary')
